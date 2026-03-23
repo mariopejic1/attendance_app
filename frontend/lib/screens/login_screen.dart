@@ -29,7 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomeScreen(
-          firstName: data['firstName'], // Podaci koje je server poslao
+          firstName: data['firstName'], 
           lastName: data['lastName'],
         )),
       );

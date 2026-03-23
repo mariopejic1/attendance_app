@@ -22,7 +22,7 @@ public class AuthController : ControllerBase {
             FirstName = data.FirstName,
             LastName = data.LastName,
             Email = data.Email,
-            Password = data.Password // Napomena: U produkciji uvijek hashiraj lozinku!
+            Password = data.Password 
         };
 
         _context.Users.Add(newUser);

@@ -6,10 +6,9 @@ import '../models/attendance_model.dart';
 class HomeScreen extends StatelessWidget {
   final String firstName;
   final String lastName;
-  // 1. Konstruktor ne smije imati 'const' ispred sebe
+
   HomeScreen({super.key, required this.firstName, required this.lastName}); 
 
-  // 2. Budući da ApiService nije konstanta, ovo onemogućuje const konstruktor
   final ApiService _api = ApiService();
 
   Future<void> _handleCheckIn(BuildContext context) async {
@@ -19,7 +18,6 @@ class HomeScreen extends StatelessWidget {
         permission = await Geolocator.requestPermission();
       }
 
-      // Dodatna provjera ako je korisnik trajno odbio pristup
       if (permission == LocationPermission.deniedForever) {
         throw Exception("Lokacija je trajno onemogućena u postavkama mobitela.");
       }
